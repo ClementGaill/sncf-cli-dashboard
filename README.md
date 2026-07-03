@@ -1,4 +1,3 @@
-```markdown
 # 🚄 SNCF CLI Dashboard
 
 > **Un tableau de bord dans votre terminal pour monitorer votre trajet en TGV en temps réel, directement depuis le WiFi embarqué de la SNCF.**
@@ -116,7 +115,3 @@ Les pull requests sont les bienvenues ! Que ce soit pour ajouter le support de n
 ## 📝 Licence
 
 Distribué sous la licence MIT. Voyez le fichier `LICENSE` pour plus d'informations.
-
-```
-
-```
