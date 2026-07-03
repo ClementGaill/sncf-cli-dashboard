@@ -1,0 +1,46 @@
+#!/bin/bash
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$DIR/lib/train.sh"
+source "$DIR/lib/ui.sh"
+
+# 1. Mode "Dashboard Plein Écran" (Alternate screen buffer)
+tput smcup
+# 2. Cacher le curseur proprement
+tput civis
+
+# Piège pour restaurer le terminal à la normale quand on fait CTRL+C
+trap "tput cnorm; tput rmcup; exit" SIGINT
+
+while true; do
+    # API - On met 2>/dev/null pour cacher les erreurs si le WiFi saute
+    DATA=$(get_train_details 2>/dev/null)
+    GPS=$(get_train_gps 2>/dev/null)
+    WIFI=$(curl -s "https://wifi.sncf/router/api/connection/statistics" 2>/dev/null)
+    BAR=$(curl -s "https://wifi.sncf/router/api/bar/attendance" 2>/dev/null)
+
+    # Remise du curseur strictement en haut à gauche
+    printf "\033[H"
+    
+    TRAIN_NUM=$(echo "$DATA" | jq -r '.number' 2>/dev/null)
+    print_header "$TRAIN_NUM"
+    
+    PROGRESS=$(echo "$DATA" | train_progress 2>/dev/null)
+    progress_bar "$PROGRESS"
+    
+    draw_route "$DATA"
+    
+    NEXT_STOP=$(echo "$DATA" | get_station_current 2>/dev/null)
+    SPEED=$(echo "$GPS" | jq -r 'if .speed then .speed * 3.6 else 0 end' 2>/dev/null)
+    ALT=$(echo "$GPS" | jq -r '.altitude' 2>/dev/null)
+    WIFI_Q=$(echo "$WIFI" | jq -r '.quality' 2>/dev/null)
+    DEVICES=$(echo "$WIFI" | jq -r '.devices' 2>/dev/null)
+    BAR_STATUS=$(echo "$BAR" | jq -r '.isBarQueueEmpty' 2>/dev/null)
+
+    draw_telemetry "$SPEED" "$ALT" "$WIFI_Q" "$DEVICES" "$BAR_STATUS" "${NEXT_STOP:-Terminus}"
+    
+    # Nettoie la fin de l'écran pour effacer d'éventuels résidus
+    printf "\033[J"
+    
+    sleep 1
+done
