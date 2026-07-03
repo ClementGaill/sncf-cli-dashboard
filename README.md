@@ -104,13 +104,13 @@ Le dashboard consomme les endpoints locaux suivants, accessibles sans authentifi
 * `GET /router/api/bar/attendance` : Statut de la voiture-bar.
 
 **Note technique sur la progression :**
-Les modules GPS des TGV ont tendance à geler en cours de route, bloquant ainsi la donnée `progressPercentage` native de l'API. Ce script implémente un moteur temporel robuste qui calcule votre position réelle en comparant votre horloge locale (`date +%s`) avec les timestamps des gares.
+Les modules GPS des TGV ont tendance à geler en cours de route, bloquant ainsi la donnée `progressPercentage` native de l'API. Ce script implémente un moteur temporel qui calcule votre position réelle en comparant votre horloge locale (`date +%s`) avec les timestamps des gares.
 
 ---
 
 ## 🤝 Contribution
 
-Les pull requests sont les bienvenues ! Que ce soit pour ajouter le support de nouveaux trains (Intercités, Ouigo), créer une carte ASCII pour la position GPS réelle, ou optimiser l'affichage.
+Les pull requests sont les bienvenues ! Que ce soit pour ajouter le support de nouveaux trains (Intercités, Ouigo), créer une carte ASCII pour la position GPS réelle, ou optimiser l'affichagz…
 
 ## 📝 Licence
 
